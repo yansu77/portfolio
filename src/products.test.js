@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {processProducts,getProducts} from './products.js';
+const p=[{title:'Phone',category:'tech',price:100,rating:4},{title:'Chair',category:'home',price:30,rating:5}];
+test('search',()=>assert.equal(processProducts(p,'PHONE').length,1));test('category',()=>assert.equal(processProducts(p,'','home')[0].title,'Chair'));test('sort',()=>{assert.equal(processProducts(p,'','','asc')[0].price,30);assert.equal(p[0].price,100)});test('empty',()=>assert.deepEqual(processProducts(p,'none'),[]));test('HTTP error',async()=>{const old=globalThis.fetch;try{globalThis.fetch=async()=>({ok:false,status:404});await assert.rejects(getProducts(),/404/)}finally{globalThis.fetch=old}});
